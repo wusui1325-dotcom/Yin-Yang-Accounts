@@ -1,0 +1,431 @@
+:root {
+  /* 嚴格傳統紙墨與礦物色盤（零賽博、零霓虹） */
+  --ink-void: #120f0d;
+  --ink-deep: #181411;
+  --ink-wood: #251e19;
+  --ink-wood-light: #382c24;
+  --ink-border: #554336;
+
+  --paper-bright: #dfd2b6;
+  --paper-base: #cdb993;
+  --paper-aged: #b39c74;
+  --paper-dark: #8c7652;
+
+  --cinnabar: #8d2b22;
+  --cinnabar-bright: #ae3b2e;
+  --cinnabar-deep: #5c1914;
+
+  --amber: #c68f44;
+  --amber-warm: #dfb165;
+  --amber-dim: #7c5427;
+
+  --moss-ghost: #43534d;
+  --moss-pale: #687a72;
+  --moss-deep: #25302c;
+
+  --font-pixel: 'DotGothic16', 'Noto Serif TC', 'PMingLiU', monospace;
+  --font-serif: 'Noto Serif TC', 'PMingLiU', 'Songti TC', serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--ink-void);
+  color: var(--paper-bright);
+  font-family: var(--font-serif);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+img.pixel-art,
+canvas.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 復古像素階梯邊框 */
+.pixel-box {
+  background: var(--ink-wood);
+  border: 2px solid var(--ink-border);
+  box-shadow:
+    inset 0 0 0 2px var(--ink-deep),
+    0 4px 0 rgba(0, 0, 0, 0.55);
+}
+
+.paper-sheet {
+  background-color: var(--paper-base);
+  background-image:
+    linear-gradient(rgba(223, 210, 182, 0.72), rgba(205, 185, 147, 0.76)),
+    url('/assets/ui_paper_tex.png');
+  background-size: 280px 280px;
+  image-rendering: pixelated;
+  color: var(--ink-deep);
+  border: 2px solid var(--ink-wood-light);
+  box-shadow:
+    inset 0 0 18px rgba(56, 44, 36, 0.42),
+    0 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.desk-wood-bg {
+  background-color: #17110e;
+  background-image:
+    linear-gradient(rgba(18, 14, 11, 0.48), rgba(18, 14, 11, 0.62)),
+    url('/assets/ui_desk_wood.png');
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+/* 宣紙書卷內文字體與閱讀舒適度 */
+.pixel-heading {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.08em;
+}
+
+/* 行動端觸控友善按鈕（最小高度 44px） */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--ink-wood-light);
+  color: var(--paper-bright);
+  border: 2px solid var(--paper-dark);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.06s steps(2), background-color 0.1s;
+}
+
+.btn-ink:active:not(:disabled) {
+  transform: translateY(2px);
+  background: var(--ink-wood);
+}
+
+.btn-ink:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-cinnabar {
+  background: var(--cinnabar);
+  border-color: var(--amber);
+  color: var(--paper-bright);
+}
+
+.btn-cinnabar:active:not(:disabled) {
+  background: var(--cinnabar-deep);
+}
+
+.btn-ghost {
+  background: var(--moss-deep);
+  border-color: var(--moss-pale);
+  color: var(--paper-bright);
+}
+
+.btn-paper {
+  background: var(--paper-bright);
+  border-color: var(--ink-wood-light);
+  color: var(--ink-deep);
+}
+
+/* 紙灰與陰霧環境覆蓋層 */
+@keyframes ashFall {
+  0% {
+    transform: translateY(-10%) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(110%) translateX(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes lanternBreath {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes stampSlam {
+  0% {
+    transform: scale(1.7) rotate(-8deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.95) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes subtleJitter {
+  0%,
+  92%,
+  100% {
+    transform: translate(0, 0);
+  }
+  94% {
+    transform: translate(1px, -1px);
+  }
+  96% {
+    transform: translate(-1px, 1px);
+  }
+}
+
+.stamp-slam {
+  animation: stampSlam 0.24s steps(4) forwards;
+}
+
+.anomaly-jitter {
+  animation: subtleJitter 3.8s infinite;
+}
+
+/* 主應用容器：完整安全區與響應式 */
+.app-shell {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  background: var(--ink-void);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 頂部帳房狀態列 */
+.top-hud {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--ink-deep);
+  border-bottom: 2px solid var(--ink-border);
+  z-index: 20;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background: var(--ink-wood);
+  border: 1px solid var(--ink-border);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--paper-bright);
+  white-space: nowrap;
+}
+
+.hud-badge.cinnabar {
+  border-color: var(--cinnabar-bright);
+  color: #f0cfc2;
+}
+
+.hud-badge.moss {
+  background: var(--moss-deep);
+  border-color: var(--moss-pale);
+  color: #c8dad2;
+}
+
+/* 卷軸捲動條復古化 */
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-border) var(--ink-deep);
+}
+
+.scroll-y::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-y::-webkit-scrollbar-track {
+  background: var(--ink-deep);
+}
+
+.scroll-y::-webkit-scrollbar-thumb {
+  background: var(--ink-border);
+}
+
+/* 手機端 vs 平板端雙欄自適應 */
+.day-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.day-stage {
+  position: relative;
+  flex: 0 0 38%;
+  min-height: 190px;
+  max-height: 310px;
+  background: var(--ink-void);
+  border-bottom: 2px solid var(--ink-border);
+  overflow: hidden;
+}
+
+.day-dialogue-pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-deep);
+}
+
+/* 夜半案頭布局：手機單頁分頁，平板雙頁攤開 */
+.night-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.night-desk-grid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.night-pane-left {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.night-pane-right {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 平板橫式與大螢幕 (>= 860px) 升級為左右對開書案 */
+@media (min-width: 860px) {
+  .day-layout {
+    flex-direction: row;
+  }
+
+  .day-stage {
+    flex: 0 0 48%;
+    max-height: none;
+    height: 100%;
+    border-bottom: none;
+    border-right: 2px solid var(--ink-border);
+  }
+
+  .day-dialogue-pane {
+    flex: 1;
+    height: 100%;
+  }
+
+  .night-desk-grid {
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .night-pane-left {
+    flex: 1.15;
+    border: 2px solid var(--ink-border);
+  }
+
+  .night-pane-right {
+    flex: 0.95;
+    border: 2px solid var(--ink-border);
+  }
+}
+
+/* 觸控書籤與選單列 */
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  background: var(--ink-deep);
+  border-bottom: 2px solid var(--ink-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--ink-wood);
+  color: var(--paper-aged);
+  border: none;
+  border-right: 1px solid var(--ink-border);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--paper-base);
+  color: var(--ink-deep);
+  font-weight: 700;
+}
+
+.tab-btn.cinnabar-tab.active {
+  background: var(--cinnabar);
+  color: var(--paper-bright);
+}
